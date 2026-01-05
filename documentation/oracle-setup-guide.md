@@ -40,11 +40,15 @@ https://www.oracle.com/cloud/free/
 - Include: uppercase, lowercase, number, special char
 
 ### 1.6 Choose Home Region ⚠️ IMPORTANT
-**Recommended for Indonesia:**
-- **Singapore** (ap-singapore-1) ← Lowest latency
-- **Tokyo** (ap-tokyo-1) ← Alternative
+
+**Recommended (in priority order):**
+1. **Indonesia (North) - Batam** (ap-jakarta-1) ← Best latency, jika tersedia
+2. **Singapore** (ap-singapore-1) ← Fallback option
+3. **Tokyo** (ap-tokyo-1) ← Alternative
 
 > ⚠️ **WARNING:** Home region CANNOT be changed later!
+
+> 💡 **Tip:** Cek apakah Always Free ARM (Ampere A1) tersedia di region yang dipilih. Jika Indonesia region tidak support atau sold out, pilih Singapore.
 
 ### 1.7 Add Payment Method
 - Enter credit/debit card details
