@@ -9,17 +9,23 @@
 
 ## 📋 Executive Summary
 
-### Existing Infrastructure (Leverage)
-| Resource | Status | Notes |
-|----------|--------|-------|
-| **VPS Server** | ✅ Tencent Cloud | $10/year promo, hosting Sohibot chatbot |
-| **n8n Instance** | ✅ Running | Extend for AHCE workflows |
-| **PostgreSQL** | ❌ Not installed | Need to add container |
-| **Budibase** | ❌ Not installed | Need to deploy |
-| **Storage** | ✅ Cloudflare R2 | Account ready, need bucket setup |
-| **Domain** | ✅ hobit.my.id | Subdomain TBD |
+### Infrastructure: Oracle Cloud Free Tier (Always Free)
+| Resource | Spec | Status |
+|----------|------|--------|
+| **VM Instance** | VM.Standard.A1.Flex (ARM) | 🆕 To create |
+| **OCPU** | 4 cores | 🆕 To create |
+| **RAM** | 24 GB | 🆕 To create |
+| **Storage** | 100 GB Boot Volume | 🆕 To create |
+| **Region** | Singapore (ap-singapore-1) | Recommended |
+| **n8n** | Docker container | 🆕 To deploy |
+| **PostgreSQL** | Docker container | 🆕 To deploy |
+| **Budibase** | Docker container | 🆕 To deploy |
+| **Cloudflare R2** | 10GB free | ✅ Account ready |
+| **Domain** | hobit.my.id | ✅ Subdomain TBD |
 
-> **Advantage:** Tidak perlu setup server baru, hemat waktu ~3-4 hari!
+> **Cost:** $0/month (Oracle Always Free) + ~$7/month (API costs) = **~$7/month total**
+
+> 📖 **Setup Guide:** See [oracle-setup-guide.md](oracle-setup-guide.md) for detailed instructions.
 
 ---
 
@@ -52,21 +58,26 @@
 
 ## 📊 Detailed Work Breakdown Structure (WBS)
 
-### WBS 1.0: Infrastructure Extension *(Week 1: Jan 6-12)*
+### WBS 1.0: Oracle Cloud Infrastructure Setup *(Week 1: Jan 6-12)*
+
+> 📖 Reference: [oracle-setup-guide.md](oracle-setup-guide.md)
 
 | ID | Task | Duration | Owner | Dependencies | Deliverable |
 |----|------|----------|-------|--------------|-------------|
-| 1.1 | Audit existing VPS | 2 hrs | Reza | - | Server specs, current usage report |
-| 1.2 | Check PostgreSQL status | 1 hr | Reza | 1.1 | DB availability confirmed |
-| 1.3 | Install PostgreSQL (if needed) | 2 hrs | Reza | 1.2 | PostgreSQL 15 running |
-| 1.4 | Create AHCE database & schema | 3 hrs | Reza | 1.3 | All tables created |
-| 1.5 | Install Budibase container | 3 hrs | Reza | 1.1 | Budibase accessible |
-| 1.6 | Configure Nginx for Budibase | 2 hrs | Reza | 1.5 | HTTPS subdomain ready |
-| 1.7 | Setup Cloudflare R2 bucket | 1 hr | Reza | - | Storage ready |
-| 1.8 | Create Telegram Bot (AHCE Admin) | 1 hr | Reza | - | Bot token obtained |
-| 1.9 | Document environment variables | 1 hr | Reza | 1.4-1.8 | .env template created |
+| 1.1 | Create Oracle Cloud account | 1 hr | Reza | - | Account verified |
+| 1.2 | Create ARM VM (4 OCPU, 24GB) | 1 hr | Reza | 1.1 | VM running with public IP |
+| 1.3 | Configure Security List (firewall) | 30 min | Reza | 1.2 | Ports 22,80,443,5678,10000 open |
+| 1.4 | SSH access & install Docker | 1 hr | Reza | 1.3 | Docker + Compose installed |
+| 1.5 | Deploy PostgreSQL container | 1 hr | Reza | 1.4 | PostgreSQL running |
+| 1.6 | Create AHCE database & schema | 2 hrs | Reza | 1.5 | All tables created |
+| 1.7 | Deploy n8n container | 1 hr | Reza | 1.5 | n8n accessible |
+| 1.8 | Deploy Budibase container | 1 hr | Reza | 1.5 | Budibase accessible |
+| 1.9 | Configure Nginx + SSL | 2 hrs | Reza | 1.7, 1.8 | HTTPS with subdomains |
+| 1.10 | Setup Cloudflare R2 bucket | 1 hr | Reza | - | Storage ready |
+| 1.11 | Create Telegram Bot (AHCE Admin) | 30 min | Reza | - | Bot token obtained |
+| 1.12 | Document environment variables | 1 hr | Reza | 1.6-1.11 | .env template created |
 
-**Week 1 Milestone:** ✅ Infrastructure ready for development
+**Week 1 Milestone:** ✅ Full infrastructure running on Oracle Cloud
 
 ---
 
